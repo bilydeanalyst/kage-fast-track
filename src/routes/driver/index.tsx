@@ -5,7 +5,7 @@ import { Package, Wallet, Star } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { AppShell, SectionCard } from "@/components/kage/shell";
 import { CenteredSpinner, EmptyState, RequireRole } from "@/components/kage/guard";
-import { StatusBadge } from "@/components/kage/status";
+import { JobCard } from "@/components/kage/job-card";
 import { useAuth } from "@/lib/auth";
 import { fetchDriverOrders, fetchOpenJobs } from "@/lib/data";
 import { supabase } from "@/integrations/supabase/client";
@@ -112,25 +112,5 @@ function Stat({ icon: Icon, label, value }: { icon: typeof Package; label: strin
       <p className="mt-2 font-display text-base font-bold">{value}</p>
       <p className="text-[11px] text-muted-foreground">{label}</p>
     </SectionCard>
-  );
-}
-
-export function JobCard({ order }: { order: { id: string; order_number: string; pickup_address: string; destination_address: string; delivery_fee: number; status: string } }) {
-  return (
-    <Link to="/driver/delivery/$orderId" params={{ orderId: order.id }} className="block">
-      <SectionCard>
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="font-display text-sm font-bold">#{order.order_number}</p>
-            <p className="mt-1 truncate text-xs text-muted-foreground">From {order.pickup_address}</p>
-            <p className="truncate text-xs text-muted-foreground">To {order.destination_address}</p>
-          </div>
-          <div className="text-right">
-            <StatusBadge status={order.status as never} />
-            <p className="mt-2 text-sm font-bold text-primary">{formatNaira(order.delivery_fee)}</p>
-          </div>
-        </div>
-      </SectionCard>
-    </Link>
   );
 }

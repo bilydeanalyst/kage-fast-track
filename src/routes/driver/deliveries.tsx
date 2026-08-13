@@ -5,7 +5,7 @@ import { CenteredSpinner, EmptyState, RequireRole } from "@/components/kage/guar
 import { useAuth } from "@/lib/auth";
 import { fetchDriverOrders, fetchOpenJobs } from "@/lib/data";
 import { ACTIVE_STATUSES } from "@/lib/kage";
-import { JobCard } from "./index";
+import { JobCard } from "@/components/kage/job-card";
 
 export const Route = createFileRoute("/driver/deliveries")({
   head: () => ({

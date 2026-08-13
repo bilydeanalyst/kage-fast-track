@@ -18,6 +18,9 @@ import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TrackRouteImport } from './routes/track'
+import { Route as DriverIndexRouteImport } from './routes/driver/index'
+import { Route as DriverDeliveriesRouteImport } from './routes/driver/deliveries'
+import { Route as DriverHistoryRouteImport } from './routes/driver/history'
 import { Route as OrderOrderIdRouteImport } from './routes/order.$orderId'
 import { Route as OrderNewRouteImport } from './routes/order.new'
 
@@ -66,6 +69,21 @@ const TrackRoute = TrackRouteImport.update({
   path: '/track',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DriverIndexRoute = DriverIndexRouteImport.update({
+  id: '/driver/',
+  path: '/driver/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriverDeliveriesRoute = DriverDeliveriesRouteImport.update({
+  id: '/driver/deliveries',
+  path: '/driver/deliveries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriverHistoryRoute = DriverHistoryRouteImport.update({
+  id: '/driver/history',
+  path: '/driver/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrderOrderIdRoute = OrderOrderIdRouteImport.update({
   id: '/order/$orderId',
   path: '/order/$orderId',
@@ -87,8 +105,11 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/track': typeof TrackRoute
+  '/driver/deliveries': typeof DriverDeliveriesRoute
+  '/driver/history': typeof DriverHistoryRoute
   '/order/$orderId': typeof OrderOrderIdRoute
   '/order/new': typeof OrderNewRoute
+  '/driver/': typeof DriverIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -100,8 +121,11 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/track': typeof TrackRoute
+  '/driver/deliveries': typeof DriverDeliveriesRoute
+  '/driver/history': typeof DriverHistoryRoute
   '/order/$orderId': typeof OrderOrderIdRoute
   '/order/new': typeof OrderNewRoute
+  '/driver': typeof DriverIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -114,8 +138,11 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/track': typeof TrackRoute
+  '/driver/deliveries': typeof DriverDeliveriesRoute
+  '/driver/history': typeof DriverHistoryRoute
   '/order/$orderId': typeof OrderOrderIdRoute
   '/order/new': typeof OrderNewRoute
+  '/driver/': typeof DriverIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -129,8 +156,11 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/track'
+    | '/driver/deliveries'
+    | '/driver/history'
     | '/order/$orderId'
     | '/order/new'
+    | '/driver/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -142,8 +172,11 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/track'
+    | '/driver/deliveries'
+    | '/driver/history'
     | '/order/$orderId'
     | '/order/new'
+    | '/driver'
   id:
     | '__root__'
     | '/'
@@ -155,8 +188,11 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/track'
+    | '/driver/deliveries'
+    | '/driver/history'
     | '/order/$orderId'
     | '/order/new'
+    | '/driver/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -169,8 +205,11 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TrackRoute: typeof TrackRoute
+  DriverDeliveriesRoute: typeof DriverDeliveriesRoute
+  DriverHistoryRoute: typeof DriverHistoryRoute
   OrderOrderIdRoute: typeof OrderOrderIdRoute
   OrderNewRoute: typeof OrderNewRoute
+  DriverIndexRoute: typeof DriverIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -238,6 +277,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/driver/': {
+      id: '/driver/'
+      path: '/driver'
+      fullPath: '/driver/'
+      preLoaderRoute: typeof DriverIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/driver/deliveries': {
+      id: '/driver/deliveries'
+      path: '/driver/deliveries'
+      fullPath: '/driver/deliveries'
+      preLoaderRoute: typeof DriverDeliveriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/driver/history': {
+      id: '/driver/history'
+      path: '/driver/history'
+      fullPath: '/driver/history'
+      preLoaderRoute: typeof DriverHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/order/$orderId': {
       id: '/order/$orderId'
       path: '/order/$orderId'
@@ -265,8 +325,11 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TrackRoute: TrackRoute,
+  DriverDeliveriesRoute: DriverDeliveriesRoute,
+  DriverHistoryRoute: DriverHistoryRoute,
   OrderOrderIdRoute: OrderOrderIdRoute,
   OrderNewRoute: OrderNewRoute,
+  DriverIndexRoute: DriverIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
