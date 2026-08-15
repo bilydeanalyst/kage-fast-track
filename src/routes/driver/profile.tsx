@@ -64,7 +64,7 @@ function DriverProfile() {
       supabase.from("drivers").upsert({ id: user.id, vehicle_type: vehicleType, vehicle_number: vehicleNumber }),
     ]);
     setBusy(false);
-    if (e1 || e2) return toast.error((e1 ?? e2)!.message);
+    if (e1 || e2) { toast.error((e1 ?? e2)!.message); return; }
     await refresh();
     void driver.refetch();
     toast.success("Profile updated");

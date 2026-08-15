@@ -75,10 +75,10 @@ function DriverDelivery() {
         if (photo) path = await uploadFile(user.id, photo, "pod");
         const { error } = await supabase.from("proof_of_delivery").insert({
           order_id: o.id,
-          driver_id: user.id,
-          receiver_name: pod.receiver,
-          note: pod.note || null,
-          photo_path: path,
+          created_by: user.id,
+          recipient_name: pod.receiver,
+          notes: pod.note || null,
+          photo_url: path,
         });
         if (error) throw error;
       }

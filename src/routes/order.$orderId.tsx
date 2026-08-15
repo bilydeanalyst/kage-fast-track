@@ -11,7 +11,8 @@ import { formatDate, formatNaira, estimateMinutes } from "@/lib/kage";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/order/$orderId")({
-  validateSearch: (search: Record<string, unknown>) => ({ placed: search['placed'] === true || search['placed'] === "true" }),
+  validateSearch: (search: Record<string, unknown>): { placed?: boolean } =>
+    search['placed'] === true || search['placed'] === "true" ? { placed: true } : {},
   head: () => ({
     meta: [
       { title: "Track your delivery — KAGE Logistics" },

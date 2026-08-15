@@ -48,7 +48,7 @@ function AuthPage() {
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Welcome back to KAGE");
   }
 
@@ -70,7 +70,7 @@ function AuthPage() {
       },
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     if (!data.session) {
       setSentConfirm(true);
       return;
@@ -85,7 +85,7 @@ function AuthPage() {
       redirectTo: `${window.location.origin}/reset-password`,
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Password reset link sent to your email");
     setForgot(false);
   }
@@ -96,7 +96,7 @@ function AuthPage() {
       redirect_uri: window.location.origin,
     });
     setBusy(false);
-    if (result.error) return toast.error("Google sign-in failed. Try email instead.");
+    if (result.error) { toast.error("Google sign-in failed. Try email instead."); return; }
   }
 
   if (sentConfirm) {
