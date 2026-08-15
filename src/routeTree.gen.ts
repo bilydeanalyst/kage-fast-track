@@ -13,10 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AddressesRouteImport } from './routes/addresses'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as HomeRouteImport } from './routes/home'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as DriverIndexRouteImport } from './routes/driver/index'
 import { Route as DriverDeliveriesRouteImport } from './routes/driver/deliveries'
@@ -46,6 +48,11 @@ const HomeRoute = HomeRouteImport.update({
   path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
@@ -64,6 +71,11 @@ const ProfileRoute = ProfileRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackRoute = TrackRouteImport.update({
@@ -112,10 +124,12 @@ export interface FileRoutesByFullPath {
   '/addresses': typeof AddressesRoute
   '/auth': typeof AuthRoute
   '/home': typeof HomeRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/orders': typeof OrdersRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/support': typeof SupportRoute
   '/track': typeof TrackRoute
   '/driver/deliveries': typeof DriverDeliveriesRoute
   '/driver/history': typeof DriverHistoryRoute
@@ -130,10 +144,12 @@ export interface FileRoutesByTo {
   '/addresses': typeof AddressesRoute
   '/auth': typeof AuthRoute
   '/home': typeof HomeRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/orders': typeof OrdersRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/support': typeof SupportRoute
   '/track': typeof TrackRoute
   '/driver/deliveries': typeof DriverDeliveriesRoute
   '/driver/history': typeof DriverHistoryRoute
@@ -149,10 +165,12 @@ export interface FileRoutesById {
   '/addresses': typeof AddressesRoute
   '/auth': typeof AuthRoute
   '/home': typeof HomeRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/orders': typeof OrdersRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/support': typeof SupportRoute
   '/track': typeof TrackRoute
   '/driver/deliveries': typeof DriverDeliveriesRoute
   '/driver/history': typeof DriverHistoryRoute
@@ -169,10 +187,12 @@ export interface FileRouteTypes {
     | '/addresses'
     | '/auth'
     | '/home'
+    | '/notifications'
     | '/onboarding'
     | '/orders'
     | '/profile'
     | '/reset-password'
+    | '/support'
     | '/track'
     | '/driver/deliveries'
     | '/driver/history'
@@ -187,10 +207,12 @@ export interface FileRouteTypes {
     | '/addresses'
     | '/auth'
     | '/home'
+    | '/notifications'
     | '/onboarding'
     | '/orders'
     | '/profile'
     | '/reset-password'
+    | '/support'
     | '/track'
     | '/driver/deliveries'
     | '/driver/history'
@@ -205,10 +227,12 @@ export interface FileRouteTypes {
     | '/addresses'
     | '/auth'
     | '/home'
+    | '/notifications'
     | '/onboarding'
     | '/orders'
     | '/profile'
     | '/reset-password'
+    | '/support'
     | '/track'
     | '/driver/deliveries'
     | '/driver/history'
@@ -224,10 +248,12 @@ export interface RootRouteChildren {
   AddressesRoute: typeof AddressesRoute
   AuthRoute: typeof AuthRoute
   HomeRoute: typeof HomeRoute
+  NotificationsRoute: typeof NotificationsRoute
   OnboardingRoute: typeof OnboardingRoute
   OrdersRoute: typeof OrdersRoute
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SupportRoute: typeof SupportRoute
   TrackRoute: typeof TrackRoute
   DriverDeliveriesRoute: typeof DriverDeliveriesRoute
   DriverHistoryRoute: typeof DriverHistoryRoute
@@ -268,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
@@ -294,6 +327,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track': {
@@ -360,10 +400,12 @@ const rootRouteChildren: RootRouteChildren = {
   AddressesRoute: AddressesRoute,
   AuthRoute: AuthRoute,
   HomeRoute: HomeRoute,
+  NotificationsRoute: NotificationsRoute,
   OnboardingRoute: OnboardingRoute,
   OrdersRoute: OrdersRoute,
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SupportRoute: SupportRoute,
   TrackRoute: TrackRoute,
   DriverDeliveriesRoute: DriverDeliveriesRoute,
   DriverHistoryRoute: DriverHistoryRoute,
