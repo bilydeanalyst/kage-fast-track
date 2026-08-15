@@ -33,7 +33,7 @@ const CATEGORIES = ["Delivery issue", "Payment", "Account", "Other"];
 
 function SupportPage() {
   const { user } = useAuth();
-  const [category, setCategory] = useState(CATEGORIES[0]);
+  const [category, setCategory] = useState<string>("Delivery issue");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -48,11 +48,11 @@ function SupportPage() {
 
   async function submit() {
     if (!user) return;
-    if (!message.trim()) return toast.error("Describe the issue");
+    if (!message.trim()) { toast.error("Describe the issue"); return; }
     setBusy(true);
     const { error } = await supabase.from("support_tickets").insert({ user_id: user.id, category, message });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setMessage("");
     toast.success("Support request sent");
     void tickets.refetch();

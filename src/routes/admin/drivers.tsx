@@ -34,8 +34,8 @@ function AdminDrivers() {
   });
 
   async function patch(id: string, values: Record<string, boolean>) {
-    const { error } = await supabase.from("drivers").update(values).eq("id", id);
-    if (error) return toast.error(error.message);
+    const { error } = await supabase.from("drivers").update(values as never).eq("id", id);
+    if (error) { toast.error(error.message); return; }
     toast.success("Rider updated");
     void drivers.refetch();
   }

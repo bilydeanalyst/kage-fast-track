@@ -50,7 +50,7 @@ function DriverHome() {
   async function toggleOnline(v: boolean) {
     if (!user) return;
     const { error } = await supabase.from("drivers").update({ is_online: v }).eq("id", user.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     void driver.refetch();
     toast.success(v ? "You are online" : "You are offline");
   }

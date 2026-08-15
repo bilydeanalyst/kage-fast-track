@@ -51,7 +51,7 @@ function AdminOrders() {
 
   async function assign(order: Order, driverId: string) {
     const { error } = await supabase.from("orders").update({ driver_id: driverId }).eq("id", order.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     if (order.status === "PENDING" || order.status === "CONFIRMED") {
       await updateOrderStatus({ ...order, driver_id: driverId }, "DRIVER_ASSIGNED");
     }
@@ -110,7 +110,7 @@ function AdminOrders() {
               </div>
 
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <Select value={o.driver_id ?? undefined} onValueChange={(v) => assign(o, v)}>
+                <Select value={o.driver_id ?? ""} onValueChange={(v) => assign(o, v)}>
                   <SelectTrigger className="h-10 bg-background">
                     <SelectValue placeholder="Assign rider" />
                   </SelectTrigger>

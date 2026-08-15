@@ -35,7 +35,7 @@ function AdminSettings() {
 
   async function resolve(id: string) {
     const { error } = await supabase.from("support_tickets").update({ status: "RESOLVED" }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Ticket resolved");
     void tickets.refetch();
   }

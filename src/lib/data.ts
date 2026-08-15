@@ -97,7 +97,7 @@ export async function updateOrderStatus(order: Order, status: OrderStatus, extra
   const patch: Record<string, unknown> = { status, ...extra };
   const field = statusTimestampField(status);
   if (field) patch[field] = new Date().toISOString();
-  const { error } = await supabase.from("orders").update(patch).eq("id", order.id);
+  const { error } = await supabase.from("orders").update(patch as never).eq("id", order.id);
   if (error) throw error;
 
   const copy = CUSTOMER_NOTIFICATION_COPY[status];

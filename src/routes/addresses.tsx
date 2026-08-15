@@ -48,12 +48,12 @@ function AddressesPage() {
 
   async function save() {
     if (!user) return;
-    if (!form.address) return toast.error("Enter an address");
+    if (!form.address) { toast.error("Enter an address"); return; }
     const payload = { ...form, user_id: user.id };
     const { error } = editing
       ? await supabase.from("addresses").update(payload).eq("id", editing)
       : await supabase.from("addresses").insert(payload);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(editing ? "Address updated" : "Address saved");
     setOpen(false);
     setEditing(null);
@@ -63,7 +63,7 @@ function AddressesPage() {
 
   async function remove(id: string) {
     const { error } = await supabase.from("addresses").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Address deleted");
     void addresses.refetch();
   }

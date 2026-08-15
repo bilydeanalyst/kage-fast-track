@@ -40,7 +40,7 @@ function AdminCustomers() {
 
   async function toggleDisabled(id: string, next: boolean) {
     const { error } = await supabase.from("profiles").update({ is_disabled: next }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(next ? "Account disabled" : "Account enabled");
     void people.refetch();
   }
