@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ChevronLeft, Home, Package, MapPin, User, LayoutDashboard, Truck, History, Users, Bike, Tag, Settings } from "lucide-react";
+import { ChevronLeft, Home, Package, MapPin, User, LayoutDashboard, Truck, History, Users, Bike, Tag, Settings, Wallet, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth, homePathForRole, type AppRole } from "@/lib/auth";
 import { KageWordmark } from "./brand";
@@ -26,6 +26,8 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/orders", label: "Orders", icon: Package },
   { to: "/admin/customers", label: "Customers", icon: Users },
   { to: "/admin/drivers", label: "Drivers", icon: Bike },
+  { to: "/admin/payments", label: "Payments", icon: Wallet },
+  { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/admin/pricing", label: "Pricing", icon: Tag },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ];
