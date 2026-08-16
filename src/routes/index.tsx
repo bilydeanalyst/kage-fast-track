@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "KAGE Logistics — Fast. Reliable. Local." },
       {
         property: "og:description",
-        content: "Same-day deliveries across Lagos — documents, parcels, errands and more.",
+        content: "KAGE Logistics runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end.",
       },
     ],
   }),

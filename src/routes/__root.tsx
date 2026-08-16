@@ -82,17 +82,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "KAGE Logistics — Fast. Reliable. Local." },
       {
         name: "description",
-        content: "Same-day deliveries across Lagos — documents, parcels, errands and more.",
+        content: "KAGE Logistics runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end.",
       },
       { name: "author", content: "KAGE Logistics" },
       { property: "og:title", content: "KAGE Logistics — Fast. Reliable. Local." },
       {
         property: "og:description",
-        content: "Same-day deliveries across Lagos — documents, parcels, errands and more.",
+        content: "KAGE Logistics runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#1A1A1A" },
+      { name: "twitter:title", content: "KAGE Logistics — Fast. Reliable. Local." },
+      { name: "twitter:description", content: "KAGE Logistics runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6b61f600d0ddef43e4fdc8ac240c3ed4/id-preview-a5cf936d--302d1c1f-709a-4bbf-96f3-e6e5709e5f2c.lovable.app-1786884597011.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6b61f600d0ddef43e4fdc8ac240c3ed4/id-preview-a5cf936d--302d1c1f-709a-4bbf-96f3-e6e5709e5f2c.lovable.app-1786884597011.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
