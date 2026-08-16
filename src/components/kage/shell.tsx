@@ -89,7 +89,7 @@ export function AppShell({
 
       {nav ? (
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur">
-          <div className="mx-auto flex max-w-5xl items-stretch justify-between px-2 py-2">
+          <div className="mx-auto flex max-w-5xl items-stretch justify-between gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {items.map((item) => {
               const active = pathname === item.to || (item.to !== "/admin" && item.to !== "/driver" && pathname.startsWith(item.to));
               const Icon = item.icon;
@@ -98,7 +98,7 @@ export function AppShell({
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    "flex flex-1 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold transition-colors",
+                    "flex min-w-[58px] flex-1 shrink-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold transition-colors",
                     active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
