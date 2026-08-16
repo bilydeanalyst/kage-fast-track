@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ChevronLeft, Home, Package, MapPin, User, LayoutDashboard, Truck, History, Users, Bike, Tag, Settings } from "lucide-react";
+import { ChevronLeft, Home, Package, MapPin, User, LayoutDashboard, Truck, History, Users, Bike, Tag, Settings, Wallet, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth, homePathForRole, type AppRole } from "@/lib/auth";
 import { KageWordmark } from "./brand";
@@ -26,6 +26,8 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/orders", label: "Orders", icon: Package },
   { to: "/admin/customers", label: "Customers", icon: Users },
   { to: "/admin/drivers", label: "Drivers", icon: Bike },
+  { to: "/admin/payments", label: "Payments", icon: Wallet },
+  { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/admin/pricing", label: "Pricing", icon: Tag },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ];
@@ -87,7 +89,7 @@ export function AppShell({
 
       {nav ? (
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur">
-          <div className="mx-auto flex max-w-5xl items-stretch justify-between px-2 py-2">
+          <div className="mx-auto flex max-w-5xl items-stretch justify-between gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {items.map((item) => {
               const active = pathname === item.to || (item.to !== "/admin" && item.to !== "/driver" && pathname.startsWith(item.to));
               const Icon = item.icon;
@@ -96,7 +98,7 @@ export function AppShell({
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    "flex flex-1 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold transition-colors",
+                    "flex min-w-[58px] flex-1 shrink-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[11px] font-semibold transition-colors",
                     active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
