@@ -97,11 +97,31 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  /* Native (Capacitor) shells: no text auto-zoom, no long-press callout. */
+  html.is-native body {
+    -webkit-text-size-adjust: 100%;
+    -webkit-touch-callout: none;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+}
+
+/* iPhone notch / home-indicator safe areas. Zero on devices without insets. */
+@utility kage-safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility kage-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@utility kage-safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 @utility kage-card {
