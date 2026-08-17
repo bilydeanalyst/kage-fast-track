@@ -60,8 +60,8 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
+      <header className="kage-safe-top sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
+        <div className="kage-safe-x mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
           {back ? (
             <button
               onClick={() => navigate({ to: homePathForRole(role) })}
@@ -85,11 +85,18 @@ export function AppShell({
         </div>
       </header>
 
-      <main className={cn("mx-auto max-w-5xl px-4 pt-5", nav ? "pb-28" : "pb-10")}>{children}</main>
+      <main
+        className={cn(
+          "kage-safe-x mx-auto max-w-5xl px-4 pt-5",
+          nav ? "pb-[calc(7rem+env(safe-area-inset-bottom,0px))]" : "pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))]",
+        )}
+      >
+        {children}
+      </main>
 
       {nav ? (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur">
-          <div className="mx-auto flex max-w-5xl items-stretch justify-between gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="kage-safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur">
+          <div className="kage-safe-x mx-auto flex max-w-5xl items-stretch justify-between gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {items.map((item) => {
               const active = pathname === item.to || (item.to !== "/admin" && item.to !== "/driver" && pathname.startsWith(item.to));
               const Icon = item.icon;
