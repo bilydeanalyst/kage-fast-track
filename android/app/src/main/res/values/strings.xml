@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KAGE Logistics</string>
+    <string name="title_activity_main">KAGE Logistics</string>
+    <string name="package_name">com.kage.logistics</string>
+    <string name="custom_url_scheme">com.kage.logistics</string>
+</resources>

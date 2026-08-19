@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   appName: "KAGE Logistics",
   webDir: ".output/public",
   server: {
-    url: "https://id-preview--302d1c1f-709a-4bbf-96f3-e6e5709e5f2c.lovable.app",
+    url: "https://kage-fast-track.vercel.app",
     cleartext: false,
     androidScheme: "https",
   },

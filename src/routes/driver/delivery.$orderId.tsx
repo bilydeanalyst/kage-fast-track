@@ -14,6 +14,7 @@ import { useAuth } from "@/lib/auth";
 import { fetchOrder, fetchProfiles, updateOrderStatus, uploadFile } from "@/lib/data";
 import { formatNaira, nextDriverAction } from "@/lib/kage";
 import { supabase } from "@/integrations/supabase/client";
+import { useRiderLocationTracking } from "@/hooks/useRiderLocationTracking";
 
 export const Route = createFileRoute("/driver/delivery/$orderId")({
   head: () => ({
@@ -62,6 +63,9 @@ function DriverDelivery() {
   }
 
   const o = order.data;
+  useRiderLocationTracking(o?.id, o?.driver_id, o?.status === "PICKED_UP" || o?.status === "IN_TRANSIT");
+
+
   const action = nextDriverAction(o.status, !!o.driver_id);
   const needsPod = o.status === "IN_TRANSIT";
 
