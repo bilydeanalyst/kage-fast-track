@@ -46,7 +46,6 @@ function AuthPage() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    alert("URL: " + import.meta.env.VITE_SUPABASE_URL);
 
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
