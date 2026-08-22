@@ -118,15 +118,12 @@ function NewOrder() {
   }
 
   async function submit() {
-    alert("User: " + JSON.stringify(user));
 
     if (!user) return;
     setBusy(true);
     try {
       let photoPath: string | null = null;
       if (photo) photoPath = await uploadFile(user.id, photo, "packages");
-      alert("About to insert, fee: " + fee + ", distance: " + distance);
-
 
       const { data, error } = await supabase
         .from("orders")
@@ -161,7 +158,6 @@ function NewOrder() {
     } catch (e) {
     
     } finally {toast.error(e instanceof Error ? e.message : "Could not place your delivery");
-alert(JSON.stringify(e, Object.getOwnPropertyNames(e)));
 
       setBusy(false);
     }

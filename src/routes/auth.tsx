@@ -50,7 +50,6 @@ function AuthPage() {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     toast.error(JSON.stringify(error));
-alert(JSON.stringify(error, Object.getOwnPropertyNames(error)));
 
     toast.success("Welcome back to KAGE");
   }
