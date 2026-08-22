@@ -125,6 +125,8 @@ function NewOrder() {
     try {
       let photoPath: string | null = null;
       if (photo) photoPath = await uploadFile(user.id, photo, "packages");
+      alert("About to insert, fee: " + fee + ", distance: " + distance);
+
 
       const { data, error } = await supabase
         .from("orders")
