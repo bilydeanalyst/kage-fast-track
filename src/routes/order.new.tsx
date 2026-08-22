@@ -118,6 +118,8 @@ function NewOrder() {
   }
 
   async function submit() {
+    alert("User: " + JSON.stringify(user));
+
     if (!user) return;
     setBusy(true);
     try {
