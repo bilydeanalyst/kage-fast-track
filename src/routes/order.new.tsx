@@ -155,8 +155,10 @@ function NewOrder() {
       toast.success("Delivery placed");
       void navigate({ to: "/order/$orderId", params: { orderId: data.id }, search: { placed: true } });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not place your delivery");
-    } finally {
+    
+    } finally {toast.error(e instanceof Error ? e.message : "Could not place your delivery");
+alert(JSON.stringify(e, Object.getOwnPropertyNames(e)));
+
       setBusy(false);
     }
   }
