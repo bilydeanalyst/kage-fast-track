@@ -15,9 +15,9 @@ export const Route = createFileRoute("/order/$orderId")({
     search['placed'] === true || search['placed'] === "true" ? { placed: true } : {},
   head: () => ({
     meta: [
-      { title: "Track your delivery — KAGE Logistics" },
+      { title: "Track your delivery — KAGE" },
       { name: "description", content: "Live status, rider details and delivery timeline for your KAGE delivery." },
-      { property: "og:title", content: "Track your delivery — KAGE Logistics" },
+      { property: "og:title", content: "Track your delivery — KAGE" },
       { property: "og:description", content: "Live status and rider details for your KAGE delivery." },
     ],
   }),

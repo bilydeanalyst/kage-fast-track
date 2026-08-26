@@ -19,7 +19,7 @@ export const Route = createFileRoute("/admin/payments")({
       { title: "Payments & wallets — KAGE admin" },
       { name: "description", content: "Reconcile KAGE delivery payments and track rider wallet balances and payouts." },
       { property: "og:title", content: "Payments & wallets — KAGE admin" },
-      { property: "og:description", content: "Reconcile payments and rider wallets for KAGE Logistics." },
+      { property: "og:description", content: "Reconcile payments and rider wallets for KAGE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

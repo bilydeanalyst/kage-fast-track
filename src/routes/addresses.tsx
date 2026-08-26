@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/addresses")({
   head: () => ({
     meta: [
-      { title: "Saved addresses — KAGE Logistics" },
+      { title: "Saved addresses — KAGE" },
       { name: "description", content: "Save home, office and other frequent pickup or delivery locations." },
-      { property: "og:title", content: "Saved addresses — KAGE Logistics" },
+      { property: "og:title", content: "Saved addresses — KAGE" },
       { property: "og:description", content: "Save your frequent pickup and delivery locations." },
     ],
   }),

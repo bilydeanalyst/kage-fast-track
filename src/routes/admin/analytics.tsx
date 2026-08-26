@@ -11,9 +11,9 @@ export const Route = createFileRoute("/admin/analytics")({
   head: () => ({
     meta: [
       { title: "Business analytics — KAGE admin" },
-      { name: "description", content: "Revenue trends, delivery performance and top riders across the KAGE Logistics network." },
+      { name: "description", content: "Revenue trends, delivery performance and top riders across the KAGE network." },
       { property: "og:title", content: "Business analytics — KAGE admin" },
-      { property: "og:description", content: "Revenue trends and delivery performance for KAGE Logistics." },
+      { property: "og:description", content: "Revenue trends and delivery performance for KAGE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

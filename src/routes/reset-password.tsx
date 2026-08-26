@@ -10,10 +10,10 @@ import { KageMark } from "@/components/kage/brand";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Set a new password — KAGE Logistics" },
-      { name: "description", content: "Choose a new password for your KAGE Logistics account." },
-      { property: "og:title", content: "Set a new password — KAGE Logistics" },
-      { property: "og:description", content: "Choose a new password for your KAGE Logistics account." },
+      { title: "Set a new password — KAGE" },
+      { name: "description", content: "Choose a new password for your KAGE account." },
+      { property: "og:title", content: "Set a new password — KAGE" },
+      { property: "og:description", content: "Choose a new password for your KAGE account." },
     ],
   }),
   component: ResetPassword,

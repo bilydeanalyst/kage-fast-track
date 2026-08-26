@@ -12,9 +12,9 @@ import { DeliveryETA } from "@/components/DeliveryETA";
 export const Route = createFileRoute("/track")({
   head: () => ({
     meta: [
-      { title: "Track deliveries — KAGE Logistics" },
+      { title: "Track deliveries — KAGE" },
       { name: "description", content: "Follow your active KAGE deliveries from pickup to destination." },
-      { property: "og:title", content: "Track deliveries — KAGE Logistics" },
+      { property: "og:title", content: "Track deliveries — KAGE" },
       { property: "og:description", content: "Follow your active KAGE deliveries in real time." },
     ],
   }),

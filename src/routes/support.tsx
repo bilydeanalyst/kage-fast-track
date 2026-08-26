@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/support")({
   head: () => ({
     meta: [
-      { title: "Help & support — KAGE Logistics" },
+      { title: "Help & support — KAGE" },
       { name: "description", content: "Reach the KAGE Lagos support team about a delivery, payment or account issue." },
-      { property: "og:title", content: "Help & support — KAGE Logistics" },
+      { property: "og:title", content: "Help & support — KAGE" },
       { property: "og:description", content: "Reach the KAGE Lagos support team." },
     ],
   }),

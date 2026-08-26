@@ -25,9 +25,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/order/new")({
   head: () => ({
     meta: [
-      { title: "Book a delivery — KAGE Logistics" },
+      { title: "Book a delivery — KAGE" },
       { name: "description", content: "Create a KAGE delivery: pickup, destination, package details and instant fee estimate." },
-      { property: "og:title", content: "Book a delivery — KAGE Logistics" },
+      { property: "og:title", content: "Book a delivery — KAGE" },
       { property: "og:description", content: "Create a KAGE delivery in four simple steps." },
     ],
   }),

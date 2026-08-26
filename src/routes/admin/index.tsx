@@ -11,10 +11,10 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/admin/")({
   head: () => ({
     meta: [
-      { title: "Admin dashboard — KAGE Logistics" },
+      { title: "Admin dashboard — KAGE" },
       { name: "description", content: "Operations overview: deliveries, riders, revenue and live order activity." },
-      { property: "og:title", content: "Admin dashboard — KAGE Logistics" },
-      { property: "og:description", content: "Operations overview for KAGE Logistics." },
+      { property: "og:title", content: "Admin dashboard — KAGE" },
+      { property: "og:description", content: "Operations overview for KAGE." },
     ],
   }),
   component: () => (

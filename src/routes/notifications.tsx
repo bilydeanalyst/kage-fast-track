@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/notifications")({
   head: () => ({
     meta: [
-      { title: "Notifications — KAGE Logistics" },
-      { name: "description", content: "Delivery status alerts and updates from KAGE Logistics." },
-      { property: "og:title", content: "Notifications — KAGE Logistics" },
+      { title: "Notifications — KAGE" },
+      { name: "description", content: "Delivery status alerts and updates from KAGE." },
+      { property: "og:title", content: "Notifications — KAGE" },
       { property: "og:description", content: "Delivery status alerts and updates." },
     ],
   }),

@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 /**
- * KAGE Logistics — Capacitor configuration.
+ * KAGE — Capacitor configuration.
  *
  * This app is a TanStack Start (SSR) application, so the native shells load the
  * hosted KAGE web app instead of a static `dist` folder. Point `server.url` at
@@ -9,7 +9,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
  */
 const config: CapacitorConfig = {
   appId: "com.kage.logistics",
-  appName: "KAGE Logistics",
+  appName: "KAGE",
   webDir: ".output/public",
   server: {
     url: "https://kage-fast-track.vercel.app",

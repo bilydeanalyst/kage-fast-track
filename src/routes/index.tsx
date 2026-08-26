@@ -8,16 +8,16 @@ import { useAuth, homePathForRole } from "@/lib/auth";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "KAGE Logistics — Fast. Reliable. Local." },
+      { title: "KAGE — Fast. Reliable. Local." },
       {
         name: "description",
         content:
-          "KAGE Logistics runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end.",
+          "KAGE runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end.",
       },
-      { property: "og:title", content: "KAGE Logistics — Fast. Reliable. Local." },
+      { property: "og:title", content: "KAGE — Fast. Reliable. Local." },
       {
         property: "og:description",
-        content: "KAGE Logistics runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end.",
+        content: "KAGE runs same-day deliveries across Lagos: documents, parcels, food and errands, tracked end to end.",
       },
     ],
   }),

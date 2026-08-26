@@ -14,9 +14,9 @@ import { VEHICLE_TYPES } from "@/lib/kage";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — KAGE Logistics" },
-      { name: "description", content: "Sign in or create a KAGE Logistics account to book and track deliveries in Lagos." },
-      { property: "og:title", content: "Sign in — KAGE Logistics" },
+      { title: "Sign in — KAGE" },
+      { name: "description", content: "Sign in or create a KAGE account to book and track deliveries in Lagos." },
+      { property: "og:title", content: "Sign in — KAGE" },
       { property: "og:description", content: "Book and track same-day deliveries across Lagos." },
     ],
   }),

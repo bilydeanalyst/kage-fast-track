@@ -15,9 +15,9 @@ import { uploadFile } from "@/lib/data";
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Your profile — KAGE Logistics" },
+      { title: "Your profile — KAGE" },
       { name: "description", content: "Manage your KAGE profile, saved addresses, notification settings and support." },
-      { property: "og:title", content: "Your profile — KAGE Logistics" },
+      { property: "og:title", content: "Your profile — KAGE" },
       { property: "og:description", content: "Manage your KAGE account details and preferences." },
     ],
   }),

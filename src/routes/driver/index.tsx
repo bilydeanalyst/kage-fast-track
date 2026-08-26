@@ -14,9 +14,9 @@ import { ACTIVE_STATUSES, formatNaira } from "@/lib/kage";
 export const Route = createFileRoute("/driver/")({
   head: () => ({
     meta: [
-      { title: "Rider dashboard — KAGE Logistics" },
+      { title: "Rider dashboard — KAGE" },
       { name: "description", content: "Accept new jobs, track earnings and manage active deliveries as a KAGE rider." },
-      { property: "og:title", content: "Rider dashboard — KAGE Logistics" },
+      { property: "og:title", content: "Rider dashboard — KAGE" },
       { property: "og:description", content: "Accept jobs and manage deliveries as a KAGE rider." },
     ],
   }),

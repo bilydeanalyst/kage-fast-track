@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/driver/profile")({
   head: () => ({
     meta: [
-      { title: "Rider profile — KAGE Logistics" },
+      { title: "Rider profile — KAGE" },
       { name: "description", content: "Update your rider details, vehicle type and plate number." },
-      { property: "og:title", content: "Rider profile — KAGE Logistics" },
+      { property: "og:title", content: "Rider profile — KAGE" },
       { property: "og:description", content: "Update your rider and vehicle details." },
     ],
   }),

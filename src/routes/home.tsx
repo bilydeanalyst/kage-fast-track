@@ -14,9 +14,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/home")({
   head: () => ({
     meta: [
-      { title: "Your deliveries — KAGE Logistics" },
+      { title: "Your deliveries — KAGE" },
       { name: "description", content: "Book a delivery, track active parcels and review your KAGE delivery history." },
-      { property: "og:title", content: "Your deliveries — KAGE Logistics" },
+      { property: "og:title", content: "Your deliveries — KAGE" },
       { property: "og:description", content: "Book a delivery and track active parcels across Lagos." },
     ],
   }),

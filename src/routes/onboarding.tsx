@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
     meta: [
-      { title: "Getting started — KAGE Logistics" },
-      { name: "description", content: "How KAGE Logistics delivers your parcels and documents across Lagos." },
-      { property: "og:title", content: "Getting started — KAGE Logistics" },
+      { title: "Getting started — KAGE" },
+      { name: "description", content: "How KAGE delivers your parcels and documents across Lagos." },
+      { property: "og:title", content: "Getting started — KAGE" },
       { property: "og:description", content: "Book, track and receive deliveries in a few simple steps." },
     ],
   }),
