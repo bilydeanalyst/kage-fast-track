@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { AppShell, SectionCard } from "@/components/kage/shell";
 import { RequireRole } from "@/components/kage/guard";
 import { useAuth } from "@/lib/auth";
-import { fetchPricing, uploadFile } from "@/lib/data";
+import { fetchPricing, uploadFile, findAndAssignNearestRider } from "@/lib/data";
 import { supabase } from "@/integrations/supabase/client";
 import {
   PACKAGE_SIZES,
@@ -138,6 +138,7 @@ function NewOrder() {
         .select()
         .single();
       if (error) throw error;
+      await findAndAssignNearestRider(data.id, form.pickup_latitude, form.pickup_longitude);
 
       await supabase.from("payments").insert({
         order_id: data.id,

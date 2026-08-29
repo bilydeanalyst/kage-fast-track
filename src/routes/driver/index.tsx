@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { Package, Wallet, Star } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { AppShell, SectionCard } from "@/components/kage/shell";
+
+import { useOnlineLocationTracking } from "@/hooks/useOnlineLocationTracking";
 import { CenteredSpinner, EmptyState, RequireRole } from "@/components/kage/guard";
 import { JobCard } from "@/components/kage/job-card";
 import { useAuth } from "@/lib/auth";
@@ -38,6 +40,8 @@ function DriverHome() {
     },
     enabled: !!user,
   });
+    useOnlineLocationTracking(user?.id, !!driver.data?.is_online);
+
 
   const mine = useQuery({
     queryKey: ["driver-orders", user?.id],
