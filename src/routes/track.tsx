@@ -4,6 +4,7 @@ import { AppShell, SectionCard } from "@/components/kage/shell";
 import { CenteredSpinner, EmptyState, RequireRole } from "@/components/kage/guard";
 import { ProgressDots, StatusBadge } from "@/components/kage/status";
 import { useAuth } from "@/lib/auth";
+import { DeliveryMap } from "@/components/DeliveryMap";
 import { fetchMyOrders } from "@/lib/data";
 import { ACTIVE_STATUSES } from "@/lib/kage";
 import { DeliveryETA } from "@/components/DeliveryETA";
@@ -51,6 +52,7 @@ function TrackPage() {
                     <p className="mt-1 text-xs text-muted-foreground">{o.destination_address}</p>
                   </div>
                   <DeliveryETA orderId={o.id} status={o.status} destinationLat={o.destination_latitude} destinationLng={o.destination_longitude} />
+                  <DeliveryMap orderId={o.id} status={o.status} destinationLat={o.destination_latitude} destinationLng={o.destination_longitude} />
 
                   <StatusBadge status={o.status} />
                 </div>
