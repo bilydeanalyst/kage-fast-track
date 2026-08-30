@@ -16,7 +16,7 @@ export function useOnlineLocationTracking(riderId: string | undefined, isOnline:
 
     const watchId = navigator.geolocation.watchPosition(
       sendLocation,
-      (error) => console.error("Location error:", error),
+      (error) => alert("Location error: " + error.message),
       { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
     );
 
