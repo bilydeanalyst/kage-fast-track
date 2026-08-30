@@ -4,15 +4,16 @@ import { supabase } from "@/integrations/supabase/client";
 export function useOnlineLocationTracking(riderId: string | undefined, isOnline: boolean) {
   useEffect(() => {
     if (!riderId || !isOnline) return;
-
-    const sendLocation = (position: GeolocationPosition) => {
-      supabase.from("rider_live_status").upsert({
-        rider_id: riderId,
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude,
-        updated_at: new Date().toISOString(),
-      });
-    };
+const sendLocation = async (position: GeolocationPosition) => {
+  const { error } = await supabase.from("rider_live_status").upsert({
+    rider_id: riderId,
+    latitude: position.coords.latitude,
+    longitude: position.coords.longitude,
+    updated_at: new Date().toISOString(),
+  });
+  if (error) alert("Upsert error: " + error.message);
+  else alert("Location sent successfully");
+};
 
     const watchId = navigator.geolocation.watchPosition(
       sendLocation,
