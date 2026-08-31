@@ -135,36 +135,6 @@ export async function signedUrl(path: string | null | undefined) {
   const { data } = await supabase.storage.from("kage-uploads").createSignedUrl(path, 60 * 60);
   return data?.signedUrl ?? null;
 }
-export async function findNearestOnlineRider(pickupLat: number, pickupLng: number) {
-  const { data: onlineRiders } = await supabase
-    .from("drivers")
-    .select("id, rider_live_status(latitude, longitude)")
-    .eq("is_online", true)
-    .eq("is_approved", true);
-
-  if (!onlineRiders || onlineRiders.length === 0) return null;
-
-  let nearest: { id: string; distance: number } | null = null;
-
-  for (const rider of onlineRiders) {
-    const status = Array.isArray(rider.rider_live_status) ? rider.rider_live_status[0] : rider.rider_live_status;
-    if (!status) continue;
-
-    const R = 6371;
-    const dLat = (status.latitude - pickupLat) * Math.PI / 180;
-    const dLon = (status.longitude - pickupLng) * Math.PI / 180;
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(pickupLat * Math.PI / 180) * Math.cos(status.latitude * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-    const distance = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-    if (!nearest || distance < nearest.distance) {
-      nearest = { id: rider.id, distance };
-    }
-  }
-
-  return nearest?.id ?? null;
-}
 export async function findAndAssignNearestRider(orderId: string, pickupLat: number | null, pickupLng: number | null) {
   const { data: onlineRiders } = await supabase
     .from("rider_live_status")
