@@ -135,19 +135,21 @@ export async function signedUrl(path: string | null | undefined) {
   const { data } = await supabase.storage.from("kage-uploads").createSignedUrl(path, 60 * 60);
   return data?.signedUrl ?? null;
 }
-export async function findAndAssignNearestRider(orderId: string, pickupLat: number | null, pickupLng: number | null) {
+export async function offerToNearestRider(orderId: string, pickupLat: number | null, pickupLng: number | null, excludeRiderIds: string[] = []) {
   const { data: onlineRiders } = await supabase
     .from("rider_live_status")
     .select("rider_id, latitude, longitude");
-alert("Online riders: " + JSON.stringify(onlineRiders));
 
   if (!onlineRiders || onlineRiders.length === 0) return null;
 
-  let nearest = onlineRiders[0];
+  const available = onlineRiders.filter((r) => !excludeRiderIds.includes(r.rider_id));
+  if (available.length === 0) return null;
+
+  let nearest = available[0];
   let nearestDist = Infinity;
 
   if (pickupLat !== null && pickupLng !== null) {
-    for (const r of onlineRiders) {
+    for (const r of available) {
       const dLat = r.latitude - pickupLat;
       const dLng = r.longitude - pickupLng;
       const dist = Math.sqrt(dLat * dLat + dLng * dLng);
@@ -158,7 +160,12 @@ alert("Online riders: " + JSON.stringify(onlineRiders));
     }
   }
 
-  await supabase.from("orders").update({ driver_id: nearest.rider_id, rider_id: nearest.rider_id }).eq("id", orderId);
+  const { error } = await supabase.from("ride_offers").insert({
+    order_id: orderId,
+    rider_id: nearest.rider_id,
+    status: "PENDING",
+  });
+
+  if (error) throw error;
   return nearest.rider_id;
 }
-

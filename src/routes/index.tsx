@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { KageMark } from "@/components/kage/brand";
 import { useAuth, homePathForRole } from "@/lib/auth";
 
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Package, Wallet, Star } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { AppShell, SectionCard } from "@/components/kage/shell";
-
+import { RideOfferCard } from "@/components/RiderOffer";
 import { useOnlineLocationTracking } from "@/hooks/useOnlineLocationTracking";
 import { CenteredSpinner, EmptyState, RequireRole } from "@/components/kage/guard";
 import { JobCard } from "@/components/kage/job-card";
@@ -50,6 +50,15 @@ function DriverHome() {
   });
 
   const open = useQuery({ queryKey: ["open-jobs"], queryFn: fetchOpenJobs });
+const offers = useQuery({
+  queryKey: ["ride-offers", user?.id],
+  queryFn: async () => {
+    const { data } = await supabase.from("ride_offers").select("*").eq("rider_id", user!.id).eq("status", "PENDING");
+    return data ?? [];
+  },
+  enabled: !!user,
+  refetchInterval: 5000,
+});
 
   async function toggleOnline(v: boolean) {
     if (!user) return;
@@ -77,6 +86,10 @@ function DriverHome() {
           <Switch checked={!!driver.data?.is_online} onCheckedChange={toggleOnline} />
         </div>
       </SectionCard>
+      {(offers.data ?? []).map((offer) => (
+  <RideOfferCard key={offer.id} offer={offer} onDone={() => offers.refetch()} />
+))}
+
 
       <div className="mt-3 grid grid-cols-3 gap-3">
         <Stat icon={Package} label="Completed" value={String(completed.length)} />
