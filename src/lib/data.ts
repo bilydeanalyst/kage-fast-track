@@ -139,6 +139,7 @@ export async function findAndAssignNearestRider(orderId: string, pickupLat: numb
   const { data: onlineRiders } = await supabase
     .from("rider_live_status")
     .select("rider_id, latitude, longitude");
+alert("Online riders: " + JSON.stringify(onlineRiders));
 
   if (!onlineRiders || onlineRiders.length === 0) return null;
 
