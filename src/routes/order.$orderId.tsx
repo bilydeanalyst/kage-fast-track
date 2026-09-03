@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { CheckCircle2, MapPin, Phone, Bike } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SearchingForRider } from "@/components/SearchingForRider";
 import { AppShell, SectionCard } from "@/components/kage/shell";
 import { CenteredSpinner, EmptyState, RequireRole } from "@/components/kage/guard";
 import { StatusBadge, StatusTimeline } from "@/components/kage/status";
@@ -91,7 +92,7 @@ function OrderDetail() {
           </div>
         </SectionCard>
       ) : null}
-
+<SearchingForRider orderId={o.id} hasDriver={!!o.driver_id} />
       <SectionCard>
         <div className="flex items-center justify-between">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">Current status</p>
