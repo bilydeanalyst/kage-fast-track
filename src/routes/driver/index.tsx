@@ -44,10 +44,11 @@ function DriverHome() {
 
 
   const mine = useQuery({
-    queryKey: ["driver-orders", user?.id],
-    queryFn: () => fetchDriverOrders(user!.id),
-    enabled: !!user,
-  });
+  queryKey: ["driver-orders", user?.id],
+  queryFn: () => fetchDriverOrders(user!.id),
+  enabled: !!user,
+  refetchInterval: 5000,
+});
 
   const open = useQuery({ queryKey: ["open-jobs"], queryFn: fetchOpenJobs });
 const offers = useQuery({

@@ -33,7 +33,7 @@ function OrderDetail() {
   const { orderId } = Route.useParams();
   const { placed } = Route.useSearch();
 
-  const order = useQuery({ queryKey: ["order", orderId], queryFn: () => fetchOrder(orderId) });
+const order = useQuery({ queryKey: ["order", orderId], queryFn: () => fetchOrder(orderId), refetchInterval: 5000 });
 
   useEffect(() => {
     const channel = supabase
